@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: poetry install
 
+      - name: Ruff
+        run: pipx run ruff check .
+
       - name: Type-check
         run: poetry run mypy src tests
 

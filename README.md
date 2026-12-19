@@ -30,7 +30,7 @@ so a new project does not start from an empty folder.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11.5 or newer
 - [Poetry] to install dependencies
 
 ## Using the template

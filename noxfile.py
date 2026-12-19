@@ -23,11 +23,11 @@ except ImportError:
 
 
 package = "pdf2readable"
-python_versions = ["3.10", "3.9", "3.8", "3.7"]
+python_versions = ["3.12", "3.11"]
 nox.needs_version = ">= 2021.6.6"
 nox.options.sessions = (
     "pre-commit",
-    "safety",
+    "audit",
     "mypy",
     "tests",
     "typeguard",
@@ -139,11 +139,11 @@ def precommit(session: Session) -> None:
 
 
 @session(python=python_versions[0])
-def safety(session: Session) -> None:
-    """Scan dependencies for insecure packages."""
+def audit(session: Session) -> None:
+    """Scan dependencies for known vulnerabilities (pip-audit)."""
     requirements = session.poetry.export_requirements()
-    session.install("safety")
-    session.run("safety", "check", "--full-report", f"--file={requirements}")
+    session.install("pip-audit")
+    session.run("pip-audit", "--requirement", str(requirements))
 
 
 @session(python=python_versions)

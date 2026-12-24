@@ -143,7 +143,13 @@ def audit(session: Session) -> None:
     """Scan dependencies for known vulnerabilities (pip-audit)."""
     requirements = session.poetry.export_requirements()
     session.install("pip-audit")
-    session.run("pip-audit", "--requirement", str(requirements))
+    session.run(
+        "pip-audit",
+        "--no-deps",  # the export is fully pinned, so nothing to resolve
+        "--disable-pip",
+        "--requirement",
+        str(requirements),
+    )
 
 
 @session(python=python_versions)
